@@ -6,9 +6,9 @@ This article describes how to use the e-mail client of abeckev-common library.
 
 To use the e-mail client you need an instance of EmailService to represent the client which sends the e-mail and an instance of EmailMessage which represents an e-mail message to send. 
 
-## Instantiate objects
+## Prerequisites
 
-### EmailService
+### Inject EmailService to MVC Service chain
 
 To instantiate your instance of the EmailService class you need to provide the basic e-mail settings in form of an EmailConfiguration object. This need the following values to initiate:
 * SmtpServer
@@ -16,7 +16,7 @@ To instantiate your instance of the EmailService class you need to provide the b
 * SmtpUsername
 * SmtpPassword
 
-You can add an EmailService via dependencie injection to your MVC App. To do so you can serialize the EmailConfiguration from a Json config file like this:
+You can serialize the EmailConfiguration from a Json config file like this:
 
 ```json
 "EmailConfiguration": {
@@ -26,6 +26,7 @@ You can add an EmailService via dependencie injection to your MVC App. To do so 
   "SmtpPassword": "smtppassword"
 },
 ```
+
 If you put this configuration to your appsettings.json you can inject the Configuration and the EmailService like the following lines:
 
 ```csharp
@@ -35,6 +36,9 @@ services.AddSingleton<IEmailConfiguration>(Configuration.GetSection("EmailConfig
 //Inject EmailService 
 services.AddTransient<IEmailService, EmailService>();
 ```
+
+## Using Mail Service
+
 
 
 
