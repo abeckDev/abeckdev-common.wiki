@@ -8,7 +8,7 @@ To use the e-mail client you need an instance of EmailService to represent the c
 
 ## Prerequisites
 
-### Inject EmailService to MVC Service chain
+### Inject EmailService to Service chain
 
 To instantiate your instance of the EmailService class you need to provide the basic e-mail settings in form of an EmailConfiguration object. This need the following values to initiate:
 * SmtpServer
@@ -37,7 +37,11 @@ services.AddSingleton<IEmailConfiguration>(Configuration.GetSection("EmailConfig
 services.AddTransient<IEmailService, EmailService>();
 ```
 
+Now you can use the EmailService in your Service Chain
+
 ## Using Mail Service
+
+To use the EmailService in one of your controllers you first have to create an instance of it in the creator of your class. You can do that with the following line. 
 
 
 
