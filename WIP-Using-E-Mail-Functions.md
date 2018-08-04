@@ -23,7 +23,8 @@ You can serialize the EmailConfiguration from a Json config file like this:
   "SmtpServer": "smtpserver",
   "SmtpPort": 465,
   "SmtpUsername": "smtpusername",
-  "SmtpPassword": "smtppassword"
+  "SmtpPassword": "smtppassword",
+  "SecureOptions": "SSL/TLS/TLSlight/Auto/None"
 },
 ```
 
