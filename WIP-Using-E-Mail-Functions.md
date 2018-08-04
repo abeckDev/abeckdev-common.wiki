@@ -15,6 +15,7 @@ To instantiate your instance of the EmailService class you need to provide the b
 * SmtpPort
 * SmtpUsername
 * SmtpPassword
+* SecureOptions
 
 You can serialize the EmailConfiguration from a Json config file like this:
 
